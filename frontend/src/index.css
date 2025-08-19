@@ -2,23 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+html { scroll-behavior: smooth; }
+
 :root {
-  --bg: #ffffff;
-  --card: #ffffff;
+  --bg: #0b1220; /* Deep navy */
 }
 
 html, body, #root { height: 100%; }
 
 body {
-  @apply bg-offwhite text-slate-800 antialiased font-inter;
+  @apply bg-slate-950 text-slate-200 antialiased font-inter;
+  background: radial-gradient(1000px 600px at -10% -10%, rgba(45,212,191,0.12), transparent 60%),
+              radial-gradient(1000px 600px at 110% -20%, rgba(139,92,246,0.12), transparent 60%),
+              #0b1220;
 }
 
 .glass {
-  @apply bg-white/60 backdrop-blur-md border border-white/40 shadow-glass;
+  @apply bg-slate-900/60 backdrop-blur-md border border-white/10 shadow-glass;
 }
 
 .neu {
-  box-shadow: 8px 8px 16px #dfe3eb, -8px -8px 16px #ffffff;
+  box-shadow: 12px 12px 24px rgba(3,7,18,0.8), -12px -12px 24px rgba(255,255,255,0.04);
 }
 
 .btn-primary {
@@ -26,7 +30,7 @@ body {
 }
 
 .btn-ghost {
-  @apply px-4 py-2 rounded-xl bg-white/50 hover:bg-white/70 border border-white/60 text-slate-700 transition;
+  @apply px-4 py-2 rounded-xl bg-slate-900/50 hover:bg-slate-800/70 border border-white/10 text-slate-200 transition;
 }
 
 .section {
@@ -34,5 +38,13 @@ body {
 }
 
 .card {
-  @apply rounded-2xl p-6 bg-white shadow-soft hover:shadow-md transition;
+  @apply rounded-2xl p-6 bg-slate-900/70 border border-white/10 shadow-soft hover:shadow-md transition;
+}
+
+.input-dark {
+  @apply rounded-2xl bg-slate-900/60 border border-white/10 text-slate-100 placeholder-slate-400 p-4 focus:outline-none focus:ring-2 focus:ring-teal-500/50;
+}
+
+.badge {
+  @apply inline-flex items-center gap-2 rounded-full px-3 py-1 bg-slate-900/60 border border-white/10;
 }
