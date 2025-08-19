@@ -16,10 +16,11 @@ except Exception:
 
 # Mongo and SendGrid are optional – the app should still boot if not configured
 MONGO_URL = os.environ.get("MONGO_URL")
-SENDGRID_API_KEY = os.environ.get("SENDGRID_API_KEY")
-SENDGRID_FROM_EMAIL = os.environ.get("SENDGRID_FROM_EMAIL")
-SENDGRID_FROM_NAME = os.environ.get("SENDGRID_FROM_NAME", "Portfolio")
-CONTACT_NOTIFY_EMAIL = os.environ.get("CONTACT_NOTIFY_EMAIL")
+# Email notifications are disabled (SendGrid removed as per request)
+SENDGRID_API_KEY = None
+SENDGRID_FROM_EMAIL = None
+SENDGRID_FROM_NAME = None
+CONTACT_NOTIFY_EMAIL = None
 
 # Initialize FastAPI
 app = FastAPI(title="Portfolio API", version="1.0.0")
