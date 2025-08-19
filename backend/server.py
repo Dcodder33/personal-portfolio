@@ -84,7 +84,7 @@ async def send_email_notification(subject: str, html_content: str, to_email: Opt
         )
         sg = SendGridAPIClient(api_key)
         resp = sg.send(message)
-        return 200 <= resp.status_code &lt; 300
+        return 200 <= resp.status_code < 300
     except Exception:
         return False
 
