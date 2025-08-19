@@ -140,13 +140,14 @@ async def create_contact(payload: ContactCreate):
 
     # Fire-and-forget email (do not block response on failures)
     try:
+        message_html = doc['message'].replace('\n', '<br/>')
         html = f"""
         <div>
             <h2>New portfolio contact</h2>
             <p><strong>Name:</strong> {doc['name']}</p>
             <p><strong>Email:</strong> {doc['email']}</p>
             <p><strong>Subject:</strong> {doc['subject']}</p>
-            <p><strong>Message:</strong><br/>{doc['message'].replace('\n','<br/>')}</p>
+            <p><strong>Message:</strong><br/>{message_html}</p>
             <p style='font-size:12px;color:#999'>Sent at {doc['created_at'].isoformat()}Z</p>
         </div>
         """
